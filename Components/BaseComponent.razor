@@ -1,0 +1,30 @@
+<h3>BaseComponent</h3>
+
+@ComponentContent
+
+@code {
+    [Parameter] public string SomeParam { get; set; } = "";
+
+    private readonly List<string> SearchResults = [];
+
+    protected RenderFragment ComponentContent => @<div>
+                                                     @foreach (var item in SearchResults)
+                                                     {
+                                                         <div>@item</div>
+                                                     }
+                                                 </div>;
+    
+    protected override async Task OnInitializedAsync()
+    {
+        var results = await Search("Blah");
+        SearchResults.AddRange(results);
+
+        await base.OnInitializedAsync();
+    }
+
+    protected virtual async Task<List<string>> Search(string text)
+    {
+        await Task.Delay(100);
+        return ["1", "2", "4", "5", "6"];
+    }
+}

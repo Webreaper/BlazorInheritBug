@@ -1,0 +1,17 @@
+
+@inherits BaseComponent
+
+<h3>DerivedComponent</h3>
+
+@ComponentContent
+
+@code {
+    [Parameter] 
+    public string SomeOtherParam { get; set; } = string.Empty;
+    
+    protected override async Task<List<string>> Search(string text)
+    {
+        await Task.Delay(100);
+        return ["A", "B", "C", "D"];
+    }
+}
